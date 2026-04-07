@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+  <defs>
+    <linearGradient id="bg0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f0f5"/>
+      <stop offset="100%" style="stop-color:#f0e6f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg0)" rx="16"/>
+  <text x="150" y="145" text-anchor="middle" fill="#ff6b9c" font-size="48" font-family="sans-serif">>ø</text>
+  <text x="150" y="195" text-anchor="middle" fill="#c44569" font-size="14" font-family="sans-serif">BoomBaby</text>
+</svg>

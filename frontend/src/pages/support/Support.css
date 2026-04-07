@@ -1,0 +1,115 @@
+.bb-support {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.bb-support h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--bb-text);
+  margin-bottom: 1.5rem;
+}
+
+.bb-support__intro {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: var(--bb-text-muted);
+}
+
+.bb-support__channels ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.bb-support__channels li {
+  margin-bottom: 0.35rem;
+}
+
+.bb-support__thanks {
+  margin-top: 1rem !important;
+  font-style: italic;
+  color: var(--bb-text-muted);
+}
+
+.bb-support__highlight {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bb-bg-soft);
+  border-radius: var(--bb-radius);
+  font-weight: 500;
+  color: var(--bb-text);
+}
+
+.bb-support__content section {
+  margin-bottom: 1.5rem;
+}
+
+.bb-support__content h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--bb-text);
+  margin: 1rem 0 0.5rem;
+}
+
+.bb-support__content h2:first-child {
+  margin-top: 0;
+}
+
+.bb-support__content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bb-text);
+  margin: 0.75rem 0 0.35rem;
+}
+
+.bb-support__content p,
+.bb-support__content ul {
+  color: var(--bb-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin: 0 0 0.5rem;
+}
+
+.bb-support__content ul {
+  padding-left: 1.25rem;
+}
+
+.bb-support__table-wrap {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.bb-support__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.bb-support__table th,
+.bb-support__table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border: 1px solid var(--bb-border-light);
+}
+
+.bb-support__table th {
+  background: var(--bb-bg-soft);
+  font-weight: 600;
+  color: var(--bb-text);
+}
+
+.bb-support__back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--bb-pink);
+  text-decoration: none;
+  transition: color var(--bb-transition);
+}
+
+.bb-support__back:hover {
+  color: var(--bb-pink-dark);
+}

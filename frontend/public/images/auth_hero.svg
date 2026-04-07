@@ -1,0 +1,47 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f4f6f"/>
+      <stop offset="1" stop-color="#1f2d3a"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf5a"/>
+      <stop offset="1" stop-color="#ff8a2a"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="1200" rx="28" fill="url(#bg)"/>
+
+  <circle cx="135" cy="180" r="90" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="780" cy="240" r="130" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="720" cy="1020" r="170" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="170" cy="980" r="140" fill="rgba(255,255,255,0.07)"/>
+
+  <g opacity="0.95">
+    <path d="M210 720c0-96 78-174 174-174h132c96 0 174 78 174 174v214H210V720z" fill="rgba(255,255,255,0.10)"/>
+    <path d="M310 640c0-69 56-125 125-125s125 56 125 125v46H310v-46z" fill="rgba(255,255,255,0.16)"/>
+
+    <circle cx="380" cy="455" r="92" fill="rgba(255,255,255,0.22)"/>
+    <circle cx="520" cy="455" r="92" fill="rgba(255,255,255,0.18)"/>
+
+    <path d="M290 395c22-60 82-103 152-103 70 0 130 43 152 103" stroke="rgba(255,255,255,0.35)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M325 405c16-40 56-68 102-68 46 0 86 28 102 68" stroke="rgba(255,255,255,0.35)" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <rect x="85" y="84" width="310" height="90" rx="45" fill="url(#bubble)"/>
+    <text x="240" y="143" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="900" fill="#1f2d3a">
+      BoomBaby
+    </text>
+  </g>
+
+  <g opacity="0.95">
+    <text x="450" y="1025" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="rgba(255,255,255,0.92)">
+      Th�i trang d� th��ng cho b� y�u
+    </text>
+    <text x="450" y="1070" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="rgba(255,255,255,0.70)">
+      ng nh�p � nh�n �u �i v� theo d�i �n h�ng
+    </text>
+  </g>
+</svg>
+

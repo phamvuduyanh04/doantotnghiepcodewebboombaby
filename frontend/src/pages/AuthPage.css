@@ -1,0 +1,82 @@
+.bb-authpage {
+  min-height: 100vh;
+  width: 100%;
+  background: #f08a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 1rem;
+}
+
+.bb-authpage__card {
+  max-width: 1060px;
+}
+
+/* Override styles inherited from AuthModal.css for full-page layout */
+.bb-authpage .bb-auth__card--split {
+  grid-template-columns: 1fr 1.08fr;
+  background: #f08a2a;
+  border: none;
+}
+
+.bb-authpage .bb-auth__left {
+  padding: 2.35rem 2rem;
+}
+
+.bb-authpage .bb-auth__poster {
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+}
+
+.bb-authpage .bb-auth__right {
+  margin: 1.1rem;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.bb-authpage .bb-auth__head {
+  padding: 0.7rem 0.9rem 0.15rem;
+}
+
+.bb-authpage .bb-auth__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 1.35rem;
+}
+
+.bb-authpage .bb-auth__tabs {
+  padding: 0.25rem 2.1rem 0;
+}
+
+.bb-authpage .bb-auth__form {
+  padding: 1.2rem 2.1rem 1.35rem;
+}
+
+.bb-authpage .bb-auth__label {
+  font-size: 0.72rem;
+}
+
+.bb-authpage .bb-auth__primary,
+.bb-authpage .bb-auth__primary:disabled {
+  padding: 0.8rem 1rem;
+}
+
+@media (max-width: 920px) {
+  .bb-authpage {
+    padding: 1.25rem 0.75rem;
+  }
+  .bb-authpage .bb-auth__card--split {
+    grid-template-columns: 1fr;
+  }
+  .bb-authpage .bb-auth__left {
+    display: none;
+  }
+  .bb-authpage .bb-auth__right {
+    margin: 0;
+    border-radius: 18px;
+    width: 100%;
+  }
+}
+

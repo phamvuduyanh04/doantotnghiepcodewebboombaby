@@ -1,0 +1,99 @@
+.bb-contact {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 220;
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.bb-contact__sheet {
+  display: grid;
+  gap: 10px;
+  transform: translateY(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--bb-transition), transform var(--bb-transition);
+}
+
+.bb-contact__sheet--open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bb-contact__item {
+  width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #f08a2a;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+  text-decoration: none;
+  color: var(--bb-text);
+  font-weight: 800;
+}
+
+.bb-contact__item:hover {
+  background: #fff;
+}
+
+.bb-contact__ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #fff;
+  flex: 0 0 auto;
+}
+
+.bb-contact__ico--phone {
+  background: #f08a2a;
+}
+
+.bb-contact__ico--zalo {
+  background: #0a66ff;
+}
+
+.bb-contact__ico--msg {
+  background: #1877f2;
+}
+
+.bb-contact__label {
+  letter-spacing: 0.01em;
+}
+
+.bb-contact__fab {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: none;
+  background: #f08a2a;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(240, 138, 42, 0.34);
+  transition: transform var(--bb-transition), background var(--bb-transition);
+}
+
+.bb-contact__fab:hover {
+  background: #d46f16;
+  transform: translateY(-2px);
+}
+
+.bb-contact__fab-ico {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (max-width: 420px) {
+  .bb-contact__item {
+    width: 170px;
+  }
+}
+

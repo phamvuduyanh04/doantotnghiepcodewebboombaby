@@ -1,0 +1,20 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app main {
+  flex: 1;
+}
+
+/* Khu vực admin: không có header/footer của trang khách, full màn hình */
+.app.app--admin main.app__main--admin {
+  flex: 1;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.app.app--admin .bb-admin {
+  min-height: 100vh;
+}

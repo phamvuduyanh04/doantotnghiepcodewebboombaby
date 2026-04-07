@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8f4ff"/>
+      <stop offset="100%" style="stop-color:#ffe8e8"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a90d9"/>
+      <stop offset="100%" style="stop-color:#2c5282"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg2)" rx="16"/>
+  <ellipse cx="150" cy="185" rx="70" ry="50" fill="url(#hero)"/>
+  <path d="M105 115 L150 80 L195 115 L185 175 L115 175 Z" fill="url(#hero)"/>
+  <circle cx="150" cy="92" r="20" fill="#fff"/>
+  <path d="M150 100 L150 130 M135 115 L165 115" stroke="#ffd700" stroke-width="4" stroke-linecap="round"/>
+  <text x="150" y="258" text-anchor="middle" fill="#2c5282" font-size="13" font-family="sans-serif">Siêu anh hùng</text>
+</svg>

@@ -1,0 +1,456 @@
+.bb-checkout-page {
+  min-height: 60vh;
+  background: #f5f5f5;
+  padding: 1.5rem;
+}
+
+.bb-checkout__loading,
+.bb-checkout__empty {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--bb-text-muted);
+}
+
+.bb-checkout__empty .bb-btn-primary {
+  margin-top: 1rem;
+  display: inline-block;
+}
+
+.bb-checkout__success {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.bb-checkout__success-icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--bb-pink);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bb-checkout__success p {
+  margin-bottom: 1rem;
+  color: var(--bb-text);
+}
+
+/* Login bar */
+.bb-checkout__login-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #eee;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--bb-text-muted);
+}
+
+.bb-checkout__user {
+  font-weight: 500;
+  color: var(--bb-text);
+}
+
+/* Grid 2 cột */
+.bb-checkout__grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .bb-checkout__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card chung */
+.bb-checkout__card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.bb-checkout__card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bb-text);
+  margin: 0 0 1rem;
+}
+
+/* Form thông tin giao hàng */
+.bb-checkout__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bb-checkout__input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  color: var(--bb-text);
+}
+
+.bb-checkout__input::placeholder {
+  color: #999;
+}
+
+.bb-checkout__shipping-hint {
+  margin: 0.75rem 0 0 0;
+  font-size: 0.875rem;
+  color: #e65100;
+}
+
+.bb-checkout__input[readonly] {
+  background: #f9f9f9;
+  color: #666;
+}
+
+/* Phương thức giao hàng */
+.bb-checkout__card .bb-checkout__input {
+  margin-top: 0;
+}
+
+/* Phương thức thanh toán */
+.bb-checkout__payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bb-checkout__payment-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.bb-checkout__payment-item:hover {
+  border-color: #ccc;
+}
+
+.bb-checkout__payment-item:has(input:checked) {
+  border-color: var(--bb-pink);
+  background: rgba(233, 84, 132, 0.05);
+}
+
+.bb-checkout__payment-item input {
+  accent-color: var(--bb-pink);
+  flex-shrink: 0;
+}
+
+.bb-checkout__payment-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.bb-checkout__payment-text {
+  font-size: 0.9375rem;
+  color: var(--bb-text);
+}
+
+.bb-checkout__payment-info {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  color: var(--bb-text);
+}
+
+.bb-checkout__payment-info p {
+  margin: 0.35rem 0;
+}
+
+.bb-checkout__qr,
+.bb-checkout__qr-wrap {
+  display: inline-block;
+  max-width: 160px;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+}
+.bb-checkout__qr-wrap svg,
+.bb-checkout__qr-wrap .bb-checkout__qr-img {
+  display: block;
+  border-radius: 8px;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+.bb-checkout__qr-hint {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0.25rem 0 0 0;
+}
+.bb-checkout__payment-info--bank {
+  margin-top: 0.5rem;
+}
+.bb-checkout__bank-title {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem 0;
+  color: #1a1a1a;
+}
+.bb-checkout__bank-desc {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.4;
+}
+.bb-checkout__bank-no-config {
+  font-size: 0.9rem;
+  color: #c00;
+  background: #fff2f2;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin: 0;
+}
+.bb-checkout__qr-amount {
+  margin: 0.25rem 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+/* Phần hình ảnh QR chuyển khoản */
+.bb-checkout__bank-qr-section {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  text-align: center;
+}
+.bb-checkout__bank-qr-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.bb-checkout__bank-qr-label {
+  font-size: 0.95rem;
+  color: #374151;
+  font-weight: 500;
+}
+.bb-checkout__bank-qr-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.bb-checkout__bank-qr-frame svg,
+.bb-checkout__bank-qr-frame .bb-checkout__qr-img {
+  display: block;
+  border-radius: 8px;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+.bb-checkout__qr-fallback {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+.bb-checkout__bank-scan-hint {
+  margin: 0.75rem 0 0 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+.bb-checkout__momo-qr-section { margin-top: 0.5rem; }
+.bb-checkout__momo-qr-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0 0 0.35rem 0;
+  color: #1a1a1a;
+}
+
+/* Giỏ hàng - danh sách */
+.bb-checkout__cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bb-checkout__cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.bb-checkout__cart-item:last-child {
+  border-bottom: none;
+}
+
+.bb-checkout__cart-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+
+.bb-checkout__cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.bb-checkout__cart-item-name {
+  font-weight: 500;
+  color: var(--bb-text);
+  font-size: 0.9375rem;
+}
+
+.bb-checkout__cart-item-variant {
+  font-size: 0.8125rem;
+  color: #888;
+  background: #f0f0f0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.bb-checkout__cart-item-price {
+  font-size: 0.875rem;
+  color: var(--bb-text-muted);
+}
+
+.bb-checkout__cart-item-qty {
+  font-size: 0.8125rem;
+  color: #888;
+}
+
+.bb-checkout__cart-item-total {
+  font-weight: 600;
+  color: var(--bb-text);
+  font-size: 0.9375rem;
+}
+
+/* Mã khuyến mãi */
+.bb-checkout__promo {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bb-checkout__promo-input {
+  flex: 1;
+}
+
+.bb-checkout__promo-btn {
+  padding: 0.65rem 1.25rem;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bb-checkout__promo-btn:hover {
+  background: #111;
+}
+
+.bb-checkout__promo-applied {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--bb-pink);
+}
+
+.bb-checkout__promo-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #c00;
+}
+
+/* Tóm tắt đơn hàng */
+.bb-checkout__summary {
+  margin-bottom: 1rem;
+}
+
+.bb-checkout__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  font-size: 0.9375rem;
+  color: var(--bb-text-muted);
+}
+
+.bb-checkout__summary-row--discount {
+  color: var(--bb-pink);
+}
+
+.bb-checkout__summary-row--total {
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #eee;
+  font-size: 1rem;
+  color: var(--bb-text);
+}
+
+.bb-checkout__summary-row--total strong {
+  font-size: 1.125rem;
+  color: var(--bb-text);
+}
+
+/* Nút Đặt hàng */
+.bb-checkout__order-btn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bb-checkout__order-btn:hover:not(:disabled) {
+  background: #111;
+}
+
+.bb-checkout__order-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.bb-checkout__message {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #c00;
+}
