@@ -34,6 +34,9 @@ function AdminLayout() {
           <NavLink to="/admin/orders" className="bb-admin__nav-link">
             📦 Đơn hàng
           </NavLink>
+          <NavLink to="/admin/customers" className="bb-admin__nav-link">
+            👥 Khách hàng
+          </NavLink>
           <NavLink to="/admin/products" className="bb-admin__nav-link">
             🛍️ Sản phẩm
           </NavLink>

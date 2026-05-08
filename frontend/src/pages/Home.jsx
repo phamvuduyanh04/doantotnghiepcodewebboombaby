@@ -67,15 +67,27 @@ function Home() {
 
   return (
     <div className="bb-home">
-      {/* Banner hero - full width, ảnh nền thật */}
-      <section className="bb-home__banner" style={{ backgroundImage: `url(${BANNER_IMAGE})` }}>
+      {/* Banner hero - split layout */}
+      <section className="bb-home__banner">
         <div className="bb-home__banner-inner">
           <div className="bb-home__banner-text">
-            <h1>BoomBaby</h1>
-            <p>Bộ sưu tập thời trang dễ thương cho bé yêu</p>
-            <Link to="/products" className="bb-btn-primary">
-              Mua ngay
-            </Link>
+            <span className="bb-home__banner-tag">🌟 Bộ sưu tập mới 2026</span>
+            <h1>Thời trang<br/>dễ thương cho<br/>bé yêu</h1>
+            <p>Chất liệu an toàn, thiết kế đáng yêu, giá cả phải chăng — BoomBaby đồng hành cùng tuổi thơ của bé.</p>
+            <div className="bb-home__banner-actions">
+              <Link to="/products" className="bb-btn-primary">
+                Khám phá ngay →
+              </Link>
+              <Link to="/products?gender=girl" className="bb-btn-outline">
+                Bé gái
+              </Link>
+              <Link to="/products?gender=boy" className="bb-btn-outline">
+                Bé trai
+              </Link>
+            </div>
+          </div>
+          <div className="bb-home__banner-visual">
+            <img src={BANNER_IMAGE} alt="BoomBaby - Thời trang trẻ em" className="bb-home__banner-img" />
           </div>
         </div>
       </section>

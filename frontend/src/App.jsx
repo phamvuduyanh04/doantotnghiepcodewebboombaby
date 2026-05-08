@@ -21,6 +21,7 @@ import AdminOrders from "./pages/admin/AdminOrders.jsx";
 import AdminProducts from "./pages/admin/AdminProducts.jsx";
 import AdminPromo from "./pages/admin/AdminPromo.jsx";
 import AdminPaymentMethods from "./pages/admin/AdminPaymentMethods.jsx";
+import AdminCustomers from "./pages/admin/AdminCustomers.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import "./App.css";
@@ -63,6 +64,7 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="orders" element={<AdminOrders />} />
+            <Route path="customers" element={<AdminCustomers />} />
             <Route path="products" element={<AdminProducts />} />
             <Route path="promo" element={<AdminPromo />} />
             <Route path="payment-methods" element={<AdminPaymentMethods />} />

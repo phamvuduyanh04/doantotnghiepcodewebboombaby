@@ -180,6 +180,109 @@ router.get("/products/:id", async (req, res) => {
   }
 });
 
+// POST /api/admin/products - thêm sản phẩm mới
+router.post("/products", async (req, res) => {
+  const { name, description, price, category_id, gender, age_range, main_image, images, sizes } = req.body;
+  if (!name || price == null) {
+    return res.status(400).json({ message: "Thiếu tên hoặc giá" });
+  }
+  const numPrice = parseFloat(price);
+  if (isNaN(numPrice) || numPrice < 0) {
+    return res.status(400).json({ message: "Giá không hợp lệ" });
+  }
+  if (!category_id) {
+    return res.status(400).json({ message: "Vui lòng chọn danh mục" });
+  }
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    const [result] = await conn.query(
+      `INSERT INTO products (name, description, price, category_id, gender, age_range, main_image)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [name, description || null, numPrice, category_id, gender || "unisex", age_range || null, main_image || null]
+    );
+    const productId = result.insertId;
+
+    // Insert images
+    if (Array.isArray(images) && images.length > 0) {
+      for (const img of images) {
+        if (!img.image_url) continue;
+        await conn.query(
+          "INSERT INTO product_images (product_id, image_url, is_main) VALUES (?, ?, ?)",
+          [productId, img.image_url.trim(), img.is_main ? 1 : 0]
+        );
+      }
+      // Sync main_image
+      const mainImg = images.find((i) => i.is_main);
+      if (mainImg) {
+        await conn.query("UPDATE products SET main_image = ? WHERE id = ?", [mainImg.image_url.trim(), productId]);
+      }
+    }
+
+    // Insert sizes
+    if (Array.isArray(sizes) && sizes.length > 0) {
+      for (const s of sizes) {
+        const label = String(s.size_label || "").trim();
+        const stock = parseInt(s.stock, 10);
+        if (!label || isNaN(stock) || stock < 0) continue;
+        await conn.query(
+          "INSERT INTO product_sizes (product_id, size_label, stock) VALUES (?, ?, ?)",
+          [productId, label, stock]
+        );
+      }
+    }
+
+    await conn.commit();
+    res.status(201).json({ message: "Đã thêm sản phẩm", id: productId });
+  } catch (err) {
+    await conn.rollback();
+    console.error(err);
+    res.status(500).json({ message: "Lỗi thêm sản phẩm" });
+  } finally {
+    conn.release();
+  }
+});
+
+// DELETE /api/admin/products/:id - xóa sản phẩm
+router.delete("/products/:id", async (req, res) => {
+  const productId = req.params.id;
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    // Kiểm tra sản phẩm có trong đơn hàng không
+    const [[{ count }]] = await conn.query(
+      "SELECT COUNT(*) AS count FROM order_items WHERE product_id = ?",
+      [productId]
+    );
+    if (count > 0) {
+      await conn.rollback();
+      return res.status(400).json({ message: "Không thể xóa sản phẩm đã có trong đơn hàng. Bạn có thể ẩn hoặc ngừng bán thay thế." });
+    }
+    // Xóa cart_items liên quan
+    await conn.query(
+      "DELETE ci FROM cart_items ci JOIN carts c ON c.id = ci.cart_id WHERE ci.product_id = ?",
+      [productId]
+    );
+    // Xóa product_images, product_sizes
+    await conn.query("DELETE FROM product_images WHERE product_id = ?", [productId]);
+    await conn.query("DELETE FROM product_sizes WHERE product_id = ?", [productId]);
+    // Xóa product
+    const [result] = await conn.query("DELETE FROM products WHERE id = ?", [productId]);
+    if (result.affectedRows === 0) {
+      await conn.rollback();
+      return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+    }
+    await conn.commit();
+    res.json({ message: "Đã xóa sản phẩm" });
+  } catch (err) {
+    await conn.rollback();
+    console.error(err);
+    res.status(500).json({ message: "Lỗi xóa sản phẩm" });
+  } finally {
+    conn.release();
+  }
+});
+
 // PUT /api/admin/products/:id - cập nhật sản phẩm (gồm ảnh chính)
 router.put("/products/:id", async (req, res) => {
   const productId = req.params.id;
@@ -470,6 +573,145 @@ router.delete("/promo/:id", async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Lỗi xóa" });
+  }
+});
+
+// ========== Quản lý khách hàng ==========
+// GET /api/admin/customers - danh sách khách hàng (kèm thống kê đơn hàng)
+router.get("/customers", async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT u.id, u.name, u.email, u.phone, u.role_id, u.created_at,
+              r.name AS role_name,
+              COUNT(o.id) AS orders_count,
+              COALESCE(SUM(CASE WHEN o.status IN ('paid','shipped','completed') THEN o.total_price ELSE 0 END), 0) AS total_spent
+       FROM users u
+       LEFT JOIN roles r ON r.id = u.role_id
+       LEFT JOIN orders o ON o.user_id = u.id
+       GROUP BY u.id
+       ORDER BY u.created_at DESC`
+    );
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Lỗi lấy danh sách khách hàng" });
+  }
+});
+
+// GET /api/admin/customers/:id - chi tiết khách hàng (kèm đơn hàng + địa chỉ)
+router.get("/customers/:id", async (req, res) => {
+  try {
+    const userId = req.params.id;
+    const [[user]] = await pool.query(
+      `SELECT u.id, u.name, u.email, u.phone, u.role_id, u.created_at,
+              r.name AS role_name
+       FROM users u
+       LEFT JOIN roles r ON r.id = u.role_id
+       WHERE u.id = ?`,
+      [userId]
+    );
+    if (!user) {
+      return res.status(404).json({ message: "Không tìm thấy khách hàng" });
+    }
+    const [orders] = await pool.query(
+      `SELECT o.id, o.total_price, o.status, o.created_at,
+              p.method AS payment_method
+       FROM orders o
+       LEFT JOIN payments p ON p.order_id = o.id
+       WHERE o.user_id = ?
+       ORDER BY o.created_at DESC`,
+      [userId]
+    );
+    const [addresses] = await pool.query(
+      `SELECT id, full_name, phone, address_line, city, district, ward, is_default
+       FROM addresses WHERE user_id = ? ORDER BY is_default DESC`,
+      [userId]
+    );
+    res.json({ ...user, orders, addresses });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Lỗi lấy chi tiết khách hàng" });
+  }
+});
+
+// PUT /api/admin/customers/:id - cập nhật thông tin khách hàng
+router.put("/customers/:id", async (req, res) => {
+  const userId = req.params.id;
+  const { name, email, phone } = req.body;
+  if (!name || !email) {
+    return res.status(400).json({ message: "Thiếu tên hoặc email" });
+  }
+  try {
+    const [[existing]] = await pool.query("SELECT id FROM users WHERE id = ?", [userId]);
+    if (!existing) return res.status(404).json({ message: "Không tìm thấy khách hàng" });
+    // Check email unique (exclude current user)
+    const [[dup]] = await pool.query("SELECT id FROM users WHERE email = ? AND id != ?", [email, userId]);
+    if (dup) return res.status(400).json({ message: "Email đã được sử dụng bởi tài khoản khác" });
+    await pool.query(
+      "UPDATE users SET name = ?, email = ?, phone = ? WHERE id = ?",
+      [name.trim(), email.trim(), phone ? phone.trim() : null, userId]
+    );
+    res.json({ message: "Đã cập nhật khách hàng" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Lỗi cập nhật khách hàng" });
+  }
+});
+
+// PUT /api/admin/customers/:id/role - thay đổi vai trò
+router.put("/customers/:id/role", async (req, res) => {
+  const userId = req.params.id;
+  const { role_id } = req.body;
+  if (![1, 2].includes(Number(role_id))) {
+    return res.status(400).json({ message: "Vai trò không hợp lệ" });
+  }
+  // Prevent self-demotion
+  if (Number(userId) === req.user.id && Number(role_id) !== 2) {
+    return res.status(400).json({ message: "Không thể tự hạ quyền admin của bạn" });
+  }
+  try {
+    const [result] = await pool.query("UPDATE users SET role_id = ? WHERE id = ?", [role_id, userId]);
+    if (result.affectedRows === 0) return res.status(404).json({ message: "Không tìm thấy khách hàng" });
+    res.json({ message: "Đã cập nhật vai trò" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Lỗi cập nhật vai trò" });
+  }
+});
+
+// DELETE /api/admin/customers/:id - xóa khách hàng
+router.delete("/customers/:id", async (req, res) => {
+  const userId = req.params.id;
+  // Prevent self-deletion
+  if (Number(userId) === req.user.id) {
+    return res.status(400).json({ message: "Không thể xóa chính bạn" });
+  }
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    // Check if user has orders
+    const [[{ count }]] = await conn.query("SELECT COUNT(*) AS count FROM orders WHERE user_id = ?", [userId]);
+    if (count > 0) {
+      await conn.rollback();
+      return res.status(400).json({ message: "Không thể xóa khách hàng đã có đơn hàng. Có thể thay đổi vai trò hoặc vô hiệu hóa." });
+    }
+    // Delete related data
+    await conn.query("DELETE FROM cart_items WHERE cart_id IN (SELECT id FROM carts WHERE user_id = ?)", [userId]);
+    await conn.query("DELETE FROM carts WHERE user_id = ?", [userId]);
+    await conn.query("DELETE FROM addresses WHERE user_id = ?", [userId]);
+    const [result] = await conn.query("DELETE FROM users WHERE id = ?", [userId]);
+    if (result.affectedRows === 0) {
+      await conn.rollback();
+      return res.status(404).json({ message: "Không tìm thấy khách hàng" });
+    }
+    await conn.commit();
+    res.json({ message: "Đã xóa khách hàng" });
+  } catch (err) {
+    await conn.rollback();
+    console.error(err);
+    res.status(500).json({ message: "Lỗi xóa khách hàng" });
+  } finally {
+    conn.release();
   }
 });
 
